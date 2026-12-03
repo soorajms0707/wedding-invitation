@@ -6,17 +6,17 @@
 const CONFIG = {
   // ---------- COUPLE ----------
   couple: {
-    groomName: "Abhinandh",
-    brideName: "Riya",
-    fullNames: "Abhinandh & Riya",
+    groomName: "Sooraj M S",
+    brideName: "Minnu Ravi",
+    fullNames: "Sooraj & Minnu",
     tagline: "A New Chapter Begins",
     invitationText: "With grateful hearts and the blessings of our families, we invite you to share in the joy of our wedding day."
   },
 
   // ---------- DATE & COUNTDOWN ----------
   // Format: YYYY-MM-DDTHH:MM:SS  (use local time of the wedding)
-  weddingDateTime: "2026-12-12T08:30:00",
-  displayDate: "12 December 2026",
+  weddingDateTime: "2027-08-22T09:00:00",
+  displayDate: "22 August 2027",
 
   // ---------- MUSIC ----------
   // Put your song file in assets/audio/ and update the path
@@ -57,13 +57,13 @@ const CONFIG = {
     intro: "Two families, united by joy and tradition, come together to celebrate a bond that will last a lifetime.",
     groomSide: {
       title: "Groom’s Family",
-      parents: "Mr. Purushothaman & Mrs. Susha Purushothaman",
-      address: "Eduvayil House, Chettuva, Thrissur, Kerala"
+      parents: "Mr. Suresh M A & Mrs. Jeeja Suresh",
+      address: "Mundanthara House, Edakkara, Thrissur, Kerala"
     },
     brideSide: {
       title: "Bride’s Family",
-      parents: "Mr. Rajendran & Mrs. Sheeba Rajendran",
-      address: "Sarkara House, Perinjanam, Thrissur, Kerala"
+      parents: "Mr. Ravi & Mrs. Suja Ravi",
+      address: "Thuruthi House, Edamuttam, Thrissur, Kerala"
     }
   },
 
@@ -72,30 +72,30 @@ const CONFIG = {
     {
       title: "Thalikettu Muhurtham",
       subtitle: "The Sacred Beginning",
-      date: "Saturday, 12 December 2026",
+      date: "Sunday, 22 August 2027",
       time: "8:30 AM – 9:00 AM",
-      venue: "Sarkara Bhagavathy Temple",
-      address: "Perinjanam, Thrissur, Kerala",
+      venue: " Temple",
+      address: "Thrissur, Kerala",
       mapLink: "https://maps.app.goo.gl/g9B1Esf9ZUiCDjew5",
       description: "As we take our sacred vows, your blessings will make this moment all the more meaningful."
     },
     {
       title: "Wedding Lunch",
       subtitle: "Join Us in the Celebrations",
-      date: "Saturday, 12 December 2026",
+      date: "Sunday, 22 August 2027",
       time: "9:30 AM onwards",
-      venue: "Glory Palace Auditorium",
-      address: "Moonupeedika, Thrissur, Kerala",
+      venue: "Auditorium",
+      address: ", Thrissur, Kerala",
       mapLink: "https://maps.app.goo.gl/g9B1Esf9ZUiCDjew5",
       description: "Come together over a meal, sharing the happiness of our special day."
     },
     {
       title: "Wedding Reception",
       subtitle: "An Evening of Joy",
-      date: "Saturday, 12 December 2026",
+      date: "Sunday, 22 August 2027",
       time: "5:00 PM – 8:00 PM",
-      venue: "SHA International Auditorium",
-      address: "Near Chettuva Bridge, Thrissur, Kerala",
+      venue: "Singapore CAsle Auditorium",
+      address: "Thrissur, Kerala",
       mapLink: "https://maps.app.goo.gl/g9B1Esf9ZUiCDjew5",
       description: "An evening to meet, celebrate, and make wonderful memories together."
     }
@@ -104,10 +104,10 @@ const CONFIG = {
   // ---------- CONTACT ----------
   contact: {
     message: "Your presence, warm wishes, and blessings will make our celebration complete. We look forward to sharing this special day with you.",
-    groomPhone: "+917560840650",
-    bridePhone: "+918943395527",
-    groomPhoneDisplay: "75608 40650",
-    bridePhoneDisplay: "89433 95527"
+    groomPhone: "+916282070767",
+    bridePhone: "+910000000000",
+    groomPhoneDisplay: "62820 70767",
+    bridePhoneDisplay: "00000 00000"
   },
 
   // ---------- THANK YOU ----------
@@ -125,7 +125,7 @@ const CONFIG = {
     method: "formsubmit",                 // "formsubmit" | "formspree" | "google"
 
     // For Formsubmit.co – just enter the email where you want to receive RSVPs
-    formsubmitEmail: "your-email@gmail.com",
+    formsubmitEmail: "leapyrer0707@gmail.com",
 
     // For Formspree – paste your form endpoint (https://formspree.io/f/xxxxxx)
     formspreeEndpoint: "https://formspree.io/f/your-id",
