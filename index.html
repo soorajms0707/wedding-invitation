@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wedding Invitation" />
+  <title>Wedding Invitation</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ==================== COVER / WELCOME ==================== -->
+  <div class="cover" id="cover">
+    <div class="cover-bg" id="coverBg"></div>
+    <div class="cover-content">
+      <div class="cover-ornament">✦</div>
+      <p class="script" id="coverTagline">A New Chapter Begins</p>
+      <h1 id="coverNames">Groom & Bride</h1>
+      <p id="coverText">With grateful hearts we invite you to celebrate our wedding.</p>
+      <button class="btn-open" id="openBtn">
+        <span>Open Invitation</span>
+        <span>↓</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Music Button -->
+  <button class="music-btn" id="musicBtn" title="Play / Pause Music" aria-label="Toggle music">
+    🎵
+  </button>
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo" id="navLogo">A & R</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#couple">Couple</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#video">Film</a></li>
+      <li><a href="#families">Family</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#rsvp">RSVP</a></li>
+      <li><a href="#countdown">Countdown</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="mainContent" style="display:none;">
+
+    <!-- Hero / Couple -->
+    <section class="hero" id="couple">
+      <p class="hero-date" id="heroDate">12 December 2026</p>
+      <h1>
+        <span id="groomName">Groom</span>
+        <span class="amp">&</span>
+        <span id="brideName">Bride</span>
+      </h1>
+      <p class="hero-invite" id="inviteText">
+        With grateful hearts and the blessings of our families, we invite you to share in the joy of our wedding day.
+      </p>
+
+      <div class="couple-photos fade-up">
+        <div class="photo-card">
+          <img id="groomImg" src="" alt="Groom" loading="lazy" />
+          <div class="label">
+            <span>The Groom</span>
+            <strong id="groomLabel">Groom</strong>
+          </div>
+        </div>
+        <div class="photo-card">
+          <img id="brideImg" src="" alt="Bride" loading="lazy" />
+          <div class="label">
+            <span>The Bride</span>
+            <strong id="brideLabel">Bride</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+      <div class="section-title fade-up">
+        <span class="script">Our Moments</span>
+        <h2>Photo Album</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- Video -->
+    <section id="video">
+      <div class="section-title fade-up">
+        <span class="script">Our Story</span>
+        <h2 id="videoTitle">Pre-Wedding Film</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="video-wrapper fade-up">
+        <iframe id="videoFrame"
+                src=""
+                title="Pre-wedding video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Families -->
+    <section id="families">
+      <div class="section-title fade-up">
+        <span class="script">Blessings</span>
+        <h2>Two Families, One Story</h2>
+        <div class="divider"></div>
+        <p id="familyIntro" style="max-width:560px;margin:1rem auto 0;color:var(--text-light);"></p>
+      </div>
+      <div class="families-grid fade-up">
+        <div class="family-card">
+          <h3 id="groomFamilyTitle">Groom’s Family</h3>
+          <p class="parents" id="groomParents"></p>
+          <p class="address" id="groomAddress"></p>
+        </div>
+        <div class="family-card">
+          <h3 id="brideFamilyTitle">Bride’s Family</h3>
+          <p class="parents" id="brideParents"></p>
+          <p class="address" id="brideAddress"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section id="events">
+      <div class="section-title fade-up">
+        <span class="script">Celebrate With Us</span>
+        <h2>Function Details</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="events-list" id="eventsList">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section id="rsvp">
+      <div class="section-title fade-up">
+        <span class="script" id="rsvpSubtitle">Kindly Respond</span>
+        <h2 id="rsvpTitle">RSVP</h2>
+        <div class="divider"></div>
+        <p id="rsvpIntro" style="max-width:520px;margin:1rem auto 0;color:var(--text-light);"></p>
+      </div>
+
+      <div class="rsvp-container fade-up">
+        <!-- Custom Form -->
+        <form id="rsvpForm" class="rsvp-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rsvpName">Full Name *</label>
+              <input type="text" id="rsvpName" name="name" required placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label for="rsvpPhone">Phone / WhatsApp *</label>
+              <input type="tel" id="rsvpPhone" name="phone" required placeholder="+91 XXXXX XXXXX" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rsvpEmail">Email (optional)</label>
+              <input type="email" id="rsvpEmail" name="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="rsvpGuests">Number of Guests *</label>
+              <select id="rsvpGuests" name="guests" required>
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5+ Guests</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Will you be attending? *</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="attending" value="Yes" required checked />
+                <span>Joyfully Accept</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="attending" value="No" />
+                <span>Regretfully Decline</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group" id="eventsAttendGroup">
+            <label>Which events will you attend?</label>
+            <div class="checkbox-group" id="rsvpEventsCheckboxes">
+              <!-- filled by JS from config events -->
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rsvpMessage">Message / Wishes (optional)</label>
+            <textarea id="rsvpMessage" name="message" rows="3" placeholder="Your blessings and wishes for the couple..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-rsvp" id="rsvpSubmitBtn">
+            Send RSVP
+          </button>
+        </form>
+
+        <!-- Success message -->
+        <div class="rsvp-success" id="rsvpSuccess" style="display:none;">
+          <div class="success-icon">✓</div>
+          <h3>Thank You!</h3>
+          <p id="rsvpSuccessText"></p>
+        </div>
+
+        <!-- Google Form fallback button -->
+        <div id="googleFormFallback" style="display:none; text-align:center; margin-top:1.5rem;">
+          <a id="googleFormLink" href="#" target="_blank" rel="noopener" class="btn-rsvp">
+            Open RSVP Form
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="countdown-section" id="countdown">
+      <div class="section-title fade-up">
+        <span class="script">Until We Say “I Do”</span>
+        <h2>The Countdown</h2>
+        <div class="divider"></div>
+        <p style="opacity:0.85;max-width:480px;margin:1rem auto 0;">
+          The countdown to our forever has begun. We can’t wait to share this special day with you.
+        </p>
+      </div>
+      <div class="countdown fade-up" id="countdownTimer">
+        <div class="countdown-item">
+          <div class="number" id="days">00</div>
+          <div class="label">Days</div>
+        </div>
+        <div class="countdown-item">
+          <div class="number" id="hours">00</div>
+          <div class="label">Hours</div>
+        </div>
+        <div class="countdown-item">
+          <div class="number" id="mins">00</div>
+          <div class="label">Mins</div>
+        </div>
+        <div class="countdown-item">
+          <div class="number" id="secs">00</div>
+          <div class="label">Secs</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-title fade-up">
+        <span class="script">Your Presence is Our Present</span>
+        <h2>Contact Us</h2>
+        <div class="divider"></div>
+        <p id="contactMessage" style="max-width:520px;margin:1rem auto 0;color:var(--text-light);"></p>
+      </div>
+      <div class="contact-grid fade-up">
+        <div class="contact-card">
+          <h4>The Groom</h4>
+          <a id="groomPhoneLink" href="#">📞 <span id="groomPhoneText"></span></a>
+        </div>
+        <div class="contact-card">
+          <h4>The Bride</h4>
+          <a id="bridePhoneLink" href="#">📞 <span id="bridePhoneText"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thank You -->
+    <section class="thank-you" id="thankyou">
+      <div class="section-title fade-up">
+        <span class="script">With Love</span>
+        <h2 id="thankTitle">Thank You</h2>
+        <div class="divider"></div>
+      </div>
+      <p class="message fade-up" id="thankMessage"></p>
+      <p class="script" style="font-size:2rem;color:var(--gold);margin-top:1.5rem;" id="thankNames"></p>
+    </section>
+
+    <footer class="footer">
+      <p>Made with ❤️ for our special day</p>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <img id="lightboxImg" src="" alt="Gallery image" />
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
