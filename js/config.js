@@ -31,8 +31,8 @@ const CONFIG = {
   // Place images in assets/images/
   images: {
     coverBackground: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80",
-    groom: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
-    bride: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80",
+    groom: "assets\images\profile.jpg",
+    bride: "assets\images\prfile2.jpeg",
     coupleMain: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1529636798458-92182e662485?w=800&q=80",
