@@ -23,7 +23,7 @@ const CONFIG = {
   // Recommended: soft instrumental / romantic song (mp3)
   music: {
     enabled: true,
-    src: "assets/audio/wedding-song.mp3",   // change this
+    src: "assets/audio/Pesamale.mp3",   // change this
     volume: 0.4                             // 0.0 to 1.0
   },
 
@@ -41,8 +41,6 @@ const CONFIG = {
       "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&q=80",
       "https://images.unsplash.com/photo-1529636798458-92182e662485?w=800&q=80",
       "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80",
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80",
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80",
       
     ]
   },
@@ -51,7 +49,7 @@ const CONFIG = {
   // YouTube video ID (the part after v= in the URL)
   // Example: https://www.youtube.com/watch?v=dQw4w9WgXcQ  →  dQw4w9WgXcQ
   video: {
-    youtubeId: "dQw4w9WgXcQ",          // replace with your pre-wedding video ID
+    youtubeId: "CG8LoCMock0",          // replace with your pre-wedding video ID
     title: "Our Pre-Wedding Film"
   },
 
@@ -61,12 +59,12 @@ const CONFIG = {
     groomSide: {
       title: "Groom’s Family",
       parents: "Mr. Suresh M A & Mrs. Jeeja Suresh",
-      address: "Mundanthara House, Edakkara, Thrissur, Kerala"
+      address: "Mundanthara House, Edakkara, Chavakkad, Thrissur, Kerala"
     },
     brideSide: {
       title: "Bride’s Family",
-      parents: "Mr. Ravi & Mrs. Suja Ravi",
-      address: "Thuruthi House, Edamuttam, Thrissur, Kerala"
+      parents: "Late Mr. Ravi & Mrs. Suja Ravi",
+      address: "Thuruthy  House, kannampullipuram, Chentrappinni, Thrissur, Kerala"
     }
   },
 
@@ -76,30 +74,30 @@ const CONFIG = {
       title: "Thalikettu Muhurtham",
       subtitle: "The Sacred Beginning",
       date: "Sunday, 22 August 2027",
-      time: "8:30 AM – 9:00 AM",
-      venue: " Temple",
-      address: "Thrissur, Kerala",
-      mapLink: "https://maps.app.goo.gl/g9B1Esf9ZUiCDjew5",
+      time: "9:00 AM – 9:30 AM",
+      venue: "Bhadrachala Subramanya Swami Temple",
+      address: "Edamuttam ,Thrissur, Kerala",
+      mapLink: "https://www.google.com/maps?sca_esv=c45382c712b3c0b7&rlz=1CDGOYI_enIN1039IN1039&hl=en-GB&sxsrf=AKL5yDhIFKr6wtrEKXoRmlX1nomVZQoePg:1796376715676&kgmid=/g/12tb6wy7n&shem=dlvs1,epsd1,ltae,rimspwouoe&shndl=30&kgs=44f4485cc8f6991f&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KeGsLFzw9Kc7McyUmteTY-2U&daddr=94FF%2B47W,+Edapally-Panvel+Hwy,+Edamuttam,+Keralam+680568",
       description: "As we take our sacred vows, your blessings will make this moment all the more meaningful."
     },
     {
       title: "Wedding Lunch",
       subtitle: "Join Us in the Celebrations",
       date: "Sunday, 22 August 2027",
-      time: "9:30 AM onwards",
-      venue: "Auditorium",
-      address: ", Thrissur, Kerala",
-      mapLink: "https://maps.app.goo.gl/g9B1Esf9ZUiCDjew5",
+      time: "10:30 AM onwards",
+      venue: "Rahi convention center",
+      address: "Edathiruthy, Thrissur, Kerala",
+      mapLink: "https://www.google.com/maps?sca_esv=c45382c712b3c0b7&rlz=1CDGOYI_enIN1039IN1039&hl=en-GB&sxsrf=AKL5yDhKMwgssDTcX2F9J6sdSBrBmmyexw:1796376614105&kgmid=/g/11vx3w_wpq&shem=dlvs1,epsd1,ltae,rimspwouoe&shndl=30&kgs=ccb8406756bd3ac3&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KVWJ-RwA9ac7MXhpufxGorIj&daddr=Pulinchodu,+Edamuttam,+Edathiruthy,+Keralam+680703",
       description: "Come together over a meal, sharing the happiness of our special day."
     },
     {
       title: "Wedding Reception",
       subtitle: "An Evening of Joy",
       date: "Sunday, 22 August 2027",
-      time: "5:00 PM – 8:00 PM",
-      venue: "Singapore CAsle Auditorium",
-      address: "Thrissur, Kerala",
-      mapLink: "https://maps.app.goo.gl/g9B1Esf9ZUiCDjew5",
+      time: "5:00 PM – 9:00 PM",
+      venue: "Singapore Castle",
+      address: "Edakkara, Thrissur, Kerala",
+      mapLink: "https://www.google.com/maps?gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIPCAEQLhgNGK8BGMcBGIAEMgkIAhAAGA0YgAQyCQgDEAAYDRiABDIJCAQQABgNGIAEMggIBRAAGBYYHjIICAYQABgWGB4yCAgHEAAYFhgeMggICBAAGBYYHtIBCDQzMDJqMGo0qAIAsAIB&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KeURXGJHlac7MV_nzUQeqn48&daddr=Panchyath+Road,+Punnayur,+Edakkazhiyur,+Keralam+680518",
       description: "An evening to meet, celebrate, and make wonderful memories together."
     }
   ],
@@ -108,9 +106,9 @@ const CONFIG = {
   contact: {
     message: "Your presence, warm wishes, and blessings will make our celebration complete. We look forward to sharing this special day with you.",
     groomPhone: "+916282070767",
-    bridePhone: "+910000000000",
+    bridePhone: "+919074540827",
     groomPhoneDisplay: "62820 70767",
-    bridePhoneDisplay: "00000 00000"
+    bridePhoneDisplay: "90745 40827",
   },
 
   // ---------- THANK YOU ----------
