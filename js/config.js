@@ -31,8 +31,8 @@ const CONFIG = {
   // Place images in assets/images/
   images: {
     coverBackground: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80",
-    groom: "wedding-invitation\assets\images\profile.jpg",
-    bride: "wedding-invitation\assets\images\prfile2.jpeg",
+    groom: "assets/images/profile.jpg",
+    bride: "assets/images/prfile2.jpeg",
     coupleMain: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1529636798458-92182e662485?w=800&q=80",
@@ -40,7 +40,10 @@ const CONFIG = {
       "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80",
       "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&q=80",
       "https://images.unsplash.com/photo-1529636798458-92182e662485?w=800&q=80",
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80"
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80",
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80",
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80",
+      
     ]
   },
 
