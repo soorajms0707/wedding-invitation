@@ -131,6 +131,8 @@ function applyConfig() {
   // Hero
   document.getElementById('heroDate').textContent = c.displayDate;
   document.getElementById('groomName').textContent = c.couple.groomName;
+  document.getElementById('groomShortName').textContent = c.couple.groomShortName;
+  document.getElementById('brideShorName').textContent = c.couple.brideShorName;
   document.getElementById('brideName').textContent = c.couple.brideName;
   document.getElementById('inviteText').textContent = c.couple.invitationText;
 
