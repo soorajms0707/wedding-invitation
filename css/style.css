@@ -26,9 +26,6 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
-  overflow-x: hidden;
-  width: 100%;
-  max-width: 100%;
 }
 
 body {
@@ -37,9 +34,6 @@ body {
   color: var(--text);
   line-height: 1.6;
   overflow-x: hidden;
-  width: 100%;
-  max-width: 100%;
-  position: relative;
 }
 
 h1, h2, h3, h4 {
@@ -355,9 +349,8 @@ section {
 /* ---------- GALLERY ---------- */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.2rem;
-  width: 100%;
 }
 
 .gallery-item {
@@ -839,14 +832,7 @@ section {
   }
 
   section {
-    padding: 3.5rem 1rem;
-    max-width: 100%;
-    width: 100%;
-    overflow-x: hidden;
-  }
-
-  .gallery-grid {
-    grid-template-columns: 1fr;
+    padding: 3.5rem 1.2rem;
   }
 
   .countdown-item {
@@ -865,16 +851,6 @@ section {
   .rsvp-form {
     padding: 1.6rem;
   }
-
-  /* Hide custom cursor on touch devices – avoids layout quirks */
-  body {
-    cursor: auto;
-  }
-
-  .cursor-dot,
-  .cursor-outline {
-    display: none !important;
-  }
 }
 
 @media (max-width: 480px) {
@@ -888,21 +864,6 @@ section {
 
   .countdown {
     gap: 0.7rem;
-  }
-
-  section {
-    padding: 3rem 0.9rem;
-  }
-
-  .music-btn {
-    right: 16px;
-    bottom: 16px;
-    width: 48px;
-    height: 48px;
-  }
-
-  .photo-card {
-    max-width: 100%;
   }
 }
 
@@ -1032,24 +993,11 @@ body.cursor-hover .cursor-outline {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
 }
 
 #mainContent.visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* Prevent any media from overflowing the viewport */
-img, video, iframe, embed, object {
-  max-width: 100%;
-  height: auto;
-}
-
-.video-wrapper iframe {
-  height: 100%;
 }
 
 /* Enhanced photo cards */
@@ -1130,21 +1078,6 @@ img, video, iframe, embed, object {
 .hero::before {
   top: 10%;
   right: -80px;
-}
-
-/* Keep decorative glows inside viewport on mobile */
-@media (max-width: 768px) {
-  .hero::before {
-    right: -40px;
-    width: 200px;
-    height: 200px;
-  }
-
-  .countdown-section::before {
-    left: -60px;
-    width: 260px;
-    height: 260px;
-  }
 }
 
 .countdown-section {
@@ -1386,4 +1319,219 @@ body::before {
   background: var(--gold);
   color: var(--bg-dark);
   box-shadow: 0 10px 35px rgba(201,168,108,0.45);
+}
+
+/* ============================================================
+   EXTRA STYLE + HOVER DESIGNS (original colour palette)
+   ============================================================ */
+
+/* ---- Cover ---- */
+.ring-heart {
+  display: inline-block;
+  color: var(--accent);
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+.cover-hint {
+  font-size: 0.8rem !important;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.6 !important;
+  margin: 1.4rem auto 0 !important;
+}
+.btn-open { position: relative; overflow: hidden; z-index: 1; }
+.btn-open::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: translateX(-101%);
+  transition: transform 0.45s ease;
+  z-index: -1;
+}
+.btn-open:hover::before { transform: translateX(0); }
+.btn-open:hover { letter-spacing: 4px; }
+
+/* ---- Burst hearts on open ---- */
+.burst-heart {
+  position: fixed;
+  z-index: 100000;
+  pointer-events: none;
+  animation: burst 1.3s ease-out forwards;
+}
+@keyframes burst {
+  0% { transform: translate(-50%,-50%) scale(0.4); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3); opacity: 0; }
+}
+
+/* ---- Navigation hover ---- */
+.nav-links a { position: relative; padding-bottom: 4px; }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: all 0.35s ease;
+  transform: translateX(-50%);
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-logo { transition: transform 0.4s ease; }
+.nav-logo:hover { transform: scale(1.12) rotate(-3deg); }
+
+/* ---- Love note ---- */
+.love-note-section { padding-top: 2rem; padding-bottom: 2rem; }
+.love-letter {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 3rem 2rem;
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid rgba(201,168,108,0.35);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+.love-letter::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgba(201,168,108,0.55);
+  border-radius: 10px;
+  pointer-events: none;
+  transition: inset 0.4s ease, border-color 0.4s ease;
+}
+.love-letter:hover { transform: translateY(-6px); box-shadow: 0 25px 60px rgba(44,36,27,0.18); }
+.love-letter:hover::before { inset: 6px; border-color: var(--gold); }
+.letter-heart { font-size: 2rem; color: var(--accent); animation: heartbeat 1.8s ease-in-out infinite; }
+.letter-title { font-size: 2.2rem; color: var(--gold); margin: 0.4rem 0 1rem; }
+.letter-body { color: var(--text-light); font-size: 1.05rem; line-height: 1.9; font-style: italic; }
+.letter-sign { font-size: 1.8rem; color: var(--primary); margin-top: 1.4rem; }
+.footer-script { font-size: 1.3rem; color: var(--gold); }
+
+/* ---- Photo cards (still square-rounded): extra hover ---- */
+.photo-card { cursor: pointer; }
+.photo-card .label strong { transition: letter-spacing 0.4s ease; }
+.photo-card:hover .label strong { letter-spacing: 2px; }
+.photo-card:hover { box-shadow: 0 25px 55px rgba(44,36,27,0.25), 0 0 0 1px var(--gold) !important; }
+
+/* ---- Gallery: corner frame + lift ---- */
+.gallery-item { transition: transform 0.45s ease, box-shadow 0.45s ease; }
+.gallery-item:hover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 22px 50px rgba(44,36,27,0.25); }
+.gallery-item:nth-child(even):hover { transform: translateY(-6px) rotate(0.6deg); }
+
+/* ---- Family cards ---- */
+.family-card { position: relative; transition: var(--transition); overflow: hidden; }
+.family-card::after {
+  content: '♥';
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  color: var(--accent);
+  font-size: 1.1rem;
+  opacity: 0;
+  transform: scale(0.3) rotate(-20deg);
+  transition: all 0.45s ease;
+}
+.family-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 50px rgba(44,36,27,0.18);
+  border-top-color: var(--primary);
+}
+.family-card:hover::after { opacity: 1; transform: scale(1) rotate(0); }
+
+/* ---- Event cards ---- */
+.event-card { position: relative; overflow: hidden; }
+.event-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 100%;
+  background: linear-gradient(90deg, rgba(201,168,108,0.12), transparent);
+  transition: width 0.5s ease;
+  pointer-events: none;
+}
+.event-card:hover::before { width: 100%; }
+.event-card:hover {
+  transform: translateY(-6px) translateX(4px);
+  box-shadow: 0 22px 50px rgba(44,36,27,0.18);
+  border-left-width: 6px;
+}
+.event-title { transition: color 0.3s ease, letter-spacing 0.3s ease; }
+.event-card:hover .event-title { letter-spacing: 1px; }
+.event-time { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.event-card:hover .event-time { transform: scale(1.08); box-shadow: 0 6px 18px rgba(201,168,108,0.45); }
+.btn-map { position: relative; }
+.btn-map::after {
+  content: '→';
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.35s ease;
+}
+.btn-map:hover::after { opacity: 1; transform: translateX(4px); }
+
+/* ---- Countdown ---- */
+.countdown-item { transition: var(--transition); }
+.countdown-item:hover {
+  transform: translateY(-8px) scale(1.05);
+  border-color: var(--gold);
+  box-shadow: 0 14px 35px rgba(201,168,108,0.3);
+  background: rgba(255,255,255,0.14);
+}
+
+/* ---- Contact cards ---- */
+.contact-card { transition: var(--transition); position: relative; overflow: hidden; }
+.contact-card::before {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 4px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease;
+}
+.contact-card:hover { transform: translateY(-6px); box-shadow: 0 20px 45px rgba(44,36,27,0.16); }
+.contact-card:hover::before { transform: scaleX(1); }
+.contact-card a:hover { letter-spacing: 1px; }
+
+/* ---- RSVP form ---- */
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover { border-color: var(--primary-light); }
+.radio-label, .checkbox-label { transition: color 0.3s ease, transform 0.3s ease; }
+.radio-label:hover, .checkbox-label:hover { color: var(--primary); transform: translateX(3px); }
+.btn-rsvp { position: relative; overflow: hidden; }
+.btn-rsvp::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+}
+.btn-rsvp:hover::after { left: 130%; }
+
+/* ---- Section titles ---- */
+.divider { transition: width 0.5s ease; }
+.section-title:hover .divider { width: 130px !important; }
+
+/* ---- Music button, lightbox ---- */
+.music-btn:hover { transform: scale(1.12) rotate(12deg); }
+.lightbox-close { transition: transform 0.35s ease; }
+.lightbox-close:hover { transform: rotate(90deg) scale(1.15); }
+.lightbox img { animation: lightboxIn 0.4s ease; }
+@keyframes lightboxIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+
+/* ---- Thank you ---- */
+.thank-you .message { transition: color 0.3s ease; }
+.thank-you .message:hover { color: var(--primary); }
+
+@media (max-width: 768px) {
+  .love-letter { padding: 2.4rem 1.4rem; }
+  .event-card:hover { transform: translateY(-4px); }
 }

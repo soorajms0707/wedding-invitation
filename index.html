@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Wedding Invitation" />
   <title>Wedding Invitation</title>
 
@@ -26,10 +26,11 @@
   <div class="cover" id="cover">
     <div class="cover-bg" id="coverBg"></div>
     <div class="cover-content">
-      <div class="cover-ornament">✦</div>
+      <div class="cover-ornament"><span class="ring-heart">♥</span></div>
       <p class="script" id="coverTagline">A New Chapter Begins</p>
       <h1 id="coverNames">Groom & Bride</h1>
       <p id="coverText">With grateful hearts we invite you to celebrate our wedding.</p>
+      <p class="cover-hint">Tap to open our love letter</p>
       <button class="btn-open" id="openBtn">
         <span>Open Invitation</span>
       </button>
@@ -92,6 +93,21 @@
             <strong id="brideLabel">Bride</strong>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Love Note -->
+    <section class="love-note-section" id="lovenote">
+      <div class="love-letter fade-up">
+        <div class="letter-heart">♥</div>
+        <p class="script letter-title">You Are Warmly Invited</p>
+        <p class="letter-body">
+          Two hearts, one beautiful beginning. As we take our first steps
+          into forever, we would love to have you with us. Come celebrate
+          our love, share in our joy, and bless us with your presence on
+          the happiest day of our lives.
+        </p>
+        <p class="script letter-sign" id="letterSign"></p>
       </div>
     </section>
 
@@ -308,7 +324,7 @@
     </section>
 
     <footer class="footer">
-      <p>Made with ❤️ for our special day</p>
+      <p>Made with ❤️ for our special day &mdash; <span class="script footer-script">forever begins here</span></p>
     </footer>
   </main>
 

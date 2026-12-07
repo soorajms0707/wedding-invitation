@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   openBtn.addEventListener('click', () => {
     // Elegant cover exit animation
     cover.classList.add('opening');
+    heartBurst(openBtn);
 
     setTimeout(() => {
       cover.classList.add('hidden');
@@ -199,6 +200,8 @@ function applyConfig() {
   document.getElementById('thankTitle').textContent = c.thankYou.title;
   document.getElementById('thankMessage').textContent = c.thankYou.message;
   document.getElementById('thankNames').textContent = c.couple.fullNames;
+  const ls = document.getElementById('letterSign');
+  if (ls) ls.textContent = 'With love, ' + c.couple.fullNames;
 
   // RSVP texts
   if (c.rsvp && c.rsvp.enabled) {
@@ -436,5 +439,30 @@ function createPetals() {
     heart.style.animationDuration = (11 + Math.random() * 14) + 's';
     heart.style.animationDelay = (Math.random() * 10) + 's';
     container.appendChild(heart);
+  }
+}
+
+
+// ============================================================
+//  Heart burst when the invitation is opened
+// ============================================================
+function heartBurst(el) {
+  const rect = el.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  for (let i = 0; i < 22; i++) {
+    const h = document.createElement('span');
+    h.className = 'burst-heart';
+    h.textContent = Math.random() > 0.3 ? '♥' : '✦';
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 80 + Math.random() * 160;
+    h.style.left = cx + 'px';
+    h.style.top = cy + 'px';
+    h.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    h.style.setProperty('--dy', Math.sin(angle) * dist - 40 + 'px');
+    h.style.fontSize = (12 + Math.random() * 18) + 'px';
+    h.style.color = Math.random() > 0.5 ? '#D4A5A5' : '#C9A86C';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1400);
   }
 }
