@@ -327,12 +327,20 @@ function setupRSVP() {
     formData.set('events', eventsSelected.join(', ') || 'Not specified');
     formData.set('_subject', `Wedding RSVP – ${name}`);
     formData.set('_template', 'table');   // nice table email from Formsubmit
+    formData.set('_captcha', 'false');    // disable reCAPTCHA for AJAX (avoids common failures)
+    formData.set('_honey', '');          // honeypot anti-spam field
 
     try {
       let endpoint = '';
 
       if (method === 'formspree') {
         endpoint = CONFIG.rsvp.formspreeEndpoint;
+        if (!endpoint || endpoint.includes('your-id')) {
+          alert('Please set your Formspree endpoint in js/config.js → rsvp.formspreeEndpoint');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send RSVP';
+          return;
+        }
       } else {
         // Formsubmit.co
         const email = CONFIG.rsvp.formsubmitEmail;
@@ -351,16 +359,59 @@ function setupRSVP() {
         headers: { 'Accept': 'application/json' }
       });
 
-      if (response.ok) {
+      let data = null;
+      try {
+        data = await response.json();
+      } catch (_) {
+        // non-JSON response
+      }
+
+      // FormSubmit returns success as string "true"/"false" or boolean
+      const ok =
+        response.ok &&
+        (data == null ||
+          data.success === true ||
+          data.success === 'true' ||
+          data.ok === true);
+
+      if (ok) {
         form.style.display = 'none';
         successBox.style.display = 'block';
         successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else {
-        throw new Error('Submission failed');
+        return;
       }
+
+      // Build a clearer error for the user
+      const msg = (data && (data.message || data.error)) || '';
+      console.error('RSVP failed:', response.status, data);
+
+      if (/activ/i.test(msg)) {
+        alert(
+          'FormSubmit needs activation.\n\n' +
+          '1. Check the inbox of: ' + (CONFIG.rsvp.formsubmitEmail || '') + '\n' +
+          '2. Open the email from FormSubmit and click “Activate Form”.\n' +
+          '3. Then try sending the RSVP again.\n\n' +
+          '(Also check Spam / Promotions folder.)'
+        );
+      } else if (/web server|HTML file/i.test(msg)) {
+        alert(
+          'RSVP only works when the site is opened from a web server (https://…), not as a local file.\n\n' +
+          'Please host the invitation online and try again.'
+        );
+      } else if (msg) {
+        alert('Could not send RSVP: ' + msg + '\n\nPlease try again or contact us directly.');
+      } else {
+        alert('Something went wrong. Please try again or contact us directly.');
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send RSVP';
     } catch (err) {
       console.error(err);
-      alert('Something went wrong. Please try again or contact us directly.');
+      alert(
+        'Could not reach the RSVP service. Check your internet connection, or open the site via https:// (not a local file).\n\n' +
+        'If this keeps happening, activate FormSubmit in your email inbox, then try again.'
+      );
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send RSVP';
     }
