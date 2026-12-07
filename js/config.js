@@ -6,11 +6,9 @@
 const CONFIG = {
   // ---------- COUPLE ----------
   couple: {
-    groomName: "Sooraj M S",
-    brideName: "Minnu Ravi",
+    groomName: "Sooraj",
+    brideName: "Minnu",
     fullNames: "Sooraj & Minnu",
-    groomShortName: "Sooraj",
-    brideShortName: "Minnu",
     tagline: "Two Hearts, One Forever",
     invitationText: "With love in our hearts and blessings from our families, we invite you to witness the beginning of our forever."
   },
