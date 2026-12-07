@@ -27,8 +27,8 @@ const CONFIG = {
   // ---------- PHOTOS ----------
   images: {
     coverBackground: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80",
-    groom: "assets/images/profile.jpg",
-    bride: "assets/images/prfile2.jpeg",
+    groom: "assets/images/profilegroom.jpg",
+    bride: "assets/images/profilebride.jpeg",
     coupleMain: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1529636798458-92182e662485?w=800&q=80",
