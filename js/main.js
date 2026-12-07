@@ -293,7 +293,7 @@ function setupRSVP() {
   const form = document.getElementById('rsvpForm');
   const successBox = document.getElementById('rsvpSuccess');
   const submitBtn = document.getElementById('rsvpSubmitBtn');
-  const method = (CONFIG.rsvp.method || 'web3forms').toLowerCase();
+  const method = CONFIG.rsvp.method || 'formsubmit';
 
   // Google Form mode – hide custom form, show button
   if (method === 'google') {
@@ -307,6 +307,7 @@ function setupRSVP() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
+    // Basic validation
     const name = form.name.value.trim();
     const phone = form.phone.value.trim();
     if (!name || !phone) {
@@ -317,74 +318,31 @@ function setupRSVP() {
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
 
+    // Collect form data
+    const formData = new FormData(form);
     const eventsSelected = [];
     form.querySelectorAll('input[name="events"]:checked').forEach(cb => {
       eventsSelected.push(cb.value);
     });
-    const eventsStr = eventsSelected.join(', ') || 'Not specified';
+    formData.set('events', eventsSelected.join(', ') || 'Not specified');
+    formData.set('_subject', `Wedding RSVP – ${name}`);
+    formData.set('_template', 'table');   // nice table email from Formsubmit
+    formData.set('_captcha', 'false');    // disable reCAPTCHA for AJAX (avoids common failures)
+    formData.set('_honey', '');          // honeypot anti-spam field
 
     try {
-      let response;
-      let data = null;
+      let endpoint = '';
 
-      if (method === 'web3forms') {
-        const key = CONFIG.rsvp.web3formsAccessKey;
-        if (!key || key.includes('YOUR_')) {
-          alert(
-            'Web3Forms is not set up yet.\n\n' +
-            '1. Go to https://web3forms.com\n' +
-            '2. Enter your email and get a free Access Key\n' +
-            '3. Paste it in js/config.js → rsvp.web3formsAccessKey\n' +
-            '4. Push/upload the file and try again.'
-          );
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Send RSVP';
-          return;
-        }
-
-        const payload = {
-          access_key: key,
-          subject: `Wedding RSVP – ${name}`,
-          from_name: 'Wedding Invitation RSVP',
-          name: name,
-          phone: phone,
-          email: form.email ? form.email.value.trim() : '',
-          guests: form.guests ? form.guests.value : '',
-          attending: form.attending ? (form.querySelector('input[name="attending"]:checked') || {}).value || '' : '',
-          events: eventsStr,
-          message: form.message ? form.message.value.trim() : ''
-        };
-
-        response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-        data = await response.json().catch(() => null);
-
-      } else if (method === 'formspree') {
-        const endpoint = CONFIG.rsvp.formspreeEndpoint;
+      if (method === 'formspree') {
+        endpoint = CONFIG.rsvp.formspreeEndpoint;
         if (!endpoint || endpoint.includes('your-id')) {
           alert('Please set your Formspree endpoint in js/config.js → rsvp.formspreeEndpoint');
           submitBtn.disabled = false;
           submitBtn.textContent = 'Send RSVP';
           return;
         }
-        const formData = new FormData(form);
-        formData.set('events', eventsStr);
-        formData.set('_subject', `Wedding RSVP – ${name}`);
-        response = await fetch(endpoint, {
-          method: 'POST',
-          body: formData,
-          headers: { 'Accept': 'application/json' }
-        });
-        data = await response.json().catch(() => null);
-
       } else {
-        // formsubmit.co (often unreliable / currently down)
+        // Formsubmit.co
         const email = CONFIG.rsvp.formsubmitEmail;
         if (!email || email.includes('your-email')) {
           alert('Please set your email in js/config.js → rsvp.formsubmitEmail');
@@ -392,21 +350,24 @@ function setupRSVP() {
           submitBtn.textContent = 'Send RSVP';
           return;
         }
-        const formData = new FormData(form);
-        formData.set('events', eventsStr);
-        formData.set('_subject', `Wedding RSVP – ${name}`);
-        formData.set('_template', 'table');
-        formData.set('_captcha', 'false');
-        response = await fetch(`https://formsubmit.co/ajax/${email}`, {
-          method: 'POST',
-          body: formData,
-          headers: { 'Accept': 'application/json' }
-        });
-        data = await response.json().catch(() => null);
+        endpoint = `https://formsubmit.co/ajax/${email}`;
       }
 
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      let data = null;
+      try {
+        data = await response.json();
+      } catch (_) {
+        // non-JSON response
+      }
+
+      // FormSubmit returns success as string "true"/"false" or boolean
       const ok =
-        response &&
         response.ok &&
         (data == null ||
           data.success === true ||
@@ -420,23 +381,25 @@ function setupRSVP() {
         return;
       }
 
+      // Build a clearer error for the user
       const msg = (data && (data.message || data.error)) || '';
-      console.error('RSVP failed:', response && response.status, data);
+      console.error('RSVP failed:', response.status, data);
 
-      if (response && (response.status === 521 || response.status === 522 || response.status === 503)) {
+      if (/activ/i.test(msg)) {
         alert(
-          'The RSVP email service is temporarily down.\n\n' +
-          'Please switch to Web3Forms (free):\n' +
-          '1. https://web3forms.com → get Access Key\n' +
-          '2. Put it in js/config.js → web3formsAccessKey\n' +
-          '3. Set method: "web3forms" and redeploy.'
+          'FormSubmit needs activation.\n\n' +
+          '1. Check the inbox of: ' + (CONFIG.rsvp.formsubmitEmail || '') + '\n' +
+          '2. Open the email from FormSubmit and click “Activate Form”.\n' +
+          '3. Then try sending the RSVP again.\n\n' +
+          '(Also check Spam / Promotions folder.)'
         );
-      } else if (/activ/i.test(msg)) {
+      } else if (/web server|HTML file/i.test(msg)) {
         alert(
-          'Form needs activation. Check your email inbox (and Spam) for an activation link, click it, then try again.'
+          'RSVP only works when the site is opened from a web server (https://…), not as a local file.\n\n' +
+          'Please host the invitation online and try again.'
         );
       } else if (msg) {
-        alert('Could not send RSVP: ' + msg);
+        alert('Could not send RSVP: ' + msg + '\n\nPlease try again or contact us directly.');
       } else {
         alert('Something went wrong. Please try again or contact us directly.');
       }
@@ -446,9 +409,8 @@ function setupRSVP() {
     } catch (err) {
       console.error(err);
       alert(
-        'Could not reach the RSVP service.\n\n' +
-        'FormSubmit.co is often offline. Use Web3Forms instead:\n' +
-        'https://web3forms.com → free Access Key → paste in config.js'
+        'Could not reach the RSVP service. Check your internet connection, or open the site via https:// (not a local file).\n\n' +
+        'If this keeps happening, activate FormSubmit in your email inbox, then try again.'
       );
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send RSVP';

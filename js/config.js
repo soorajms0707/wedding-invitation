@@ -111,15 +111,12 @@ const CONFIG = {
   },
 
   // ---------- RSVP FORM ----------
-  // method: "google" = unlimited free (opens your Google Form)
   rsvp: {
     enabled: true,
-    method: "google",
-    web3formsAccessKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+    method: "formsubmit",
     formsubmitEmail: "leapyrer0707@gmail.com",
     formspreeEndpoint: "https://formspree.io/f/your-id",
-    // Paste your Google Form link here (Forms → Send → Link → copy)
-    googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScLzW5AaqtlwRoXawVxk55NX-zsZbyAZZ_y4qFLPV64bJTc8w/viewform?usp=publish-editor",
+    googleFormUrl: "https://docs.google.com/forms/d/e/xxxxx/viewform",
     title: "RSVP",
     subtitle: "With Love, Please Respond",
     intro: "Our day will be even more beautiful with you in it. Kindly let us know if you will be joining us as we say “I do”.",
