@@ -1649,3 +1649,54 @@ section {
     margin-right: 0;
   }
 }
+
+
+/* ============================================================
+   PHOTO CARD – FULL GOLD BORDER (not cut off)
+   ============================================================ */
+
+.photo-card {
+  overflow: visible !important; /* allow border to show fully */
+  border: 2px solid var(--gold) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 36px rgba(44, 36, 27, 0.14), 0 0 0 1px rgba(201, 168, 108, 0.25) !important;
+  background: #fff;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px; /* slightly less than card so border is visible */
+}
+
+/* Keep hover heart inside, clip only the image area */
+.photo-card {
+  position: relative;
+}
+
+.photo-card::before {
+  /* heart on hover – keep centered */
+  border-radius: 14px;
+}
+
+.photo-card::after {
+  /* gradient overlay only on image, not outside border */
+  border-radius: 14px !important;
+  inset: 2px !important; /* stay inside the gold border */
+}
+
+.photo-card .label {
+  border-radius: 0 0 14px 14px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  width: auto;
+}
+
+@media (max-width: 768px) {
+  .photo-card {
+    border-width: 2px !important;
+  }
+}

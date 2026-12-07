@@ -130,8 +130,9 @@ function applyConfig() {
 
   // Hero
   document.getElementById('heroDate').textContent = c.displayDate;
-  document.getElementById('groomName').textContent = c.couple.groomName;
-  document.getElementById('brideName').textContent = c.couple.brideName;
+  // First names only in hero title
+  document.getElementById('groomName').textContent = c.couple.groomName.split(' ')[0];
+  document.getElementById('brideName').textContent = c.couple.brideName.split(' ')[0];
   document.getElementById('inviteText').textContent = c.couple.invitationText;
 
   // Photos
