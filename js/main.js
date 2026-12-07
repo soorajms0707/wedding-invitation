@@ -13,23 +13,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const nav = document.getElementById('nav');
 
   openBtn.addEventListener('click', () => {
-    cover.classList.add('hidden');
-    mainContent.style.display = 'block';
-    nav.classList.add('visible');
+    // Elegant cover exit animation
+    cover.classList.add('opening');
 
-    // Start music if enabled
-    if (CONFIG.music.enabled) {
-      const audio = document.getElementById('bgMusic');
-      audio.volume = CONFIG.music.volume || 0.4;
-      audio.play().catch(() => {
-        // Autoplay blocked – user can click music button
+    setTimeout(() => {
+      cover.classList.add('hidden');
+      mainContent.style.display = 'block';
+
+      requestAnimationFrame(() => {
+        mainContent.classList.add('visible');
+        nav.classList.add('visible');
       });
-      document.getElementById('musicBtn').classList.add('playing');
-    }
 
-    // Trigger fade-up animations
-    setTimeout(observeFadeUps, 300);
+      // Start music
+      if (CONFIG.music.enabled) {
+        const audio = document.getElementById('bgMusic');
+        audio.volume = CONFIG.music.volume || 0.4;
+        audio.play().catch(() => {});
+        document.getElementById('musicBtn').classList.add('playing');
+      }
+
+      // Start floating petals (festival mood)
+      createPetals();
+
+      // Fade-up animations
+      setTimeout(observeFadeUps, 400);
+    }, 550);
   });
+
+  // Custom cursor
+  initCursor();
 
   // ---------- MUSIC TOGGLE ----------
   const musicBtn = document.getElementById('musicBtn');
@@ -349,4 +362,79 @@ function setupRSVP() {
       submitBtn.textContent = 'Send RSVP';
     }
   });
+}
+
+// ============================================================
+//  Custom Cursor
+// ============================================================
+function initCursor() {
+  const dot = document.getElementById('cursorDot');
+  const outline = document.getElementById('cursorOutline');
+  if (!dot || !outline) return;
+
+  let mouseX = 0, mouseY = 0;
+  let outlineX = 0, outlineY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    dot.style.left = mouseX + 'px';
+    dot.style.top = mouseY + 'px';
+  });
+
+  // Smooth follow for outline
+  function animateOutline() {
+    outlineX += (mouseX - outlineX) * 0.15;
+    outlineY += (mouseY - outlineY) * 0.15;
+    outline.style.left = outlineX + 'px';
+    outline.style.top = outlineY + 'px';
+    requestAnimationFrame(animateOutline);
+  }
+  animateOutline();
+
+  // Hover effect on interactive elements
+  const hoverElements = 'a, button, .photo-card, .gallery-item, .btn-open, .btn-rsvp, .music-btn, input, select, textarea, .radio-label, .checkbox-label';
+  document.querySelectorAll(hoverElements).forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+}
+
+// ============================================================
+//  Floating Petals + Hearts (Romantic Festival Mood)
+// ============================================================
+function createPetals() {
+  const container = document.getElementById('petalsContainer');
+  if (!container) return;
+
+  const petalCount = window.innerWidth < 768 ? 10 : 18;
+  const heartCount = window.innerWidth < 768 ? 6 : 12;
+
+  // Rose & gold petals
+  for (let i = 0; i < petalCount; i++) {
+    const petal = document.createElement('div');
+    petal.className = 'petal' + (Math.random() > 0.55 ? ' gold' : '');
+    
+    const size = 10 + Math.random() * 12;
+    petal.style.width = size + 'px';
+    petal.style.height = size + 'px';
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.animationDuration = (9 + Math.random() * 11) + 's';
+    petal.style.animationDelay = (Math.random() * 9) + 's';
+    petal.style.opacity = 0.45 + Math.random() * 0.4;
+    
+    container.appendChild(petal);
+  }
+
+  // Floating hearts for romantic mood
+  for (let i = 0; i < heartCount; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart' + (Math.random() > 0.5 ? ' gold-heart' : '');
+    heart.innerHTML = '♥';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (11 + Math.random() * 10) + 'px';
+    heart.style.animationDuration = (11 + Math.random() * 14) + 's';
+    heart.style.animationDelay = (Math.random() * 10) + 's';
+    container.appendChild(heart);
+  }
 }
