@@ -26,6 +26,9 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
 }
 
 body {
@@ -34,6 +37,9 @@ body {
   color: var(--text);
   line-height: 1.6;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
 }
 
 h1, h2, h3, h4 {
@@ -349,8 +355,9 @@ section {
 /* ---------- GALLERY ---------- */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 1.2rem;
+  width: 100%;
 }
 
 .gallery-item {
@@ -832,7 +839,14 @@ section {
   }
 
   section {
-    padding: 3.5rem 1.2rem;
+    padding: 3.5rem 1rem;
+    max-width: 100%;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
   }
 
   .countdown-item {
@@ -851,6 +865,16 @@ section {
   .rsvp-form {
     padding: 1.6rem;
   }
+
+  /* Hide custom cursor on touch devices – avoids layout quirks */
+  body {
+    cursor: auto;
+  }
+
+  .cursor-dot,
+  .cursor-outline {
+    display: none !important;
+  }
 }
 
 @media (max-width: 480px) {
@@ -864,6 +888,21 @@ section {
 
   .countdown {
     gap: 0.7rem;
+  }
+
+  section {
+    padding: 3rem 0.9rem;
+  }
+
+  .music-btn {
+    right: 16px;
+    bottom: 16px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .photo-card {
+    max-width: 100%;
   }
 }
 
@@ -993,11 +1032,24 @@ body.cursor-hover .cursor-outline {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 #mainContent.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Prevent any media from overflowing the viewport */
+img, video, iframe, embed, object {
+  max-width: 100%;
+  height: auto;
+}
+
+.video-wrapper iframe {
+  height: 100%;
 }
 
 /* Enhanced photo cards */
@@ -1078,6 +1130,21 @@ body.cursor-hover .cursor-outline {
 .hero::before {
   top: 10%;
   right: -80px;
+}
+
+/* Keep decorative glows inside viewport on mobile */
+@media (max-width: 768px) {
+  .hero::before {
+    right: -40px;
+    width: 200px;
+    height: 200px;
+  }
+
+  .countdown-section::before {
+    left: -60px;
+    width: 260px;
+    height: 260px;
+  }
 }
 
 .countdown-section {
