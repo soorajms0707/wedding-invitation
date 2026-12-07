@@ -130,9 +130,8 @@ function applyConfig() {
 
   // Hero
   document.getElementById('heroDate').textContent = c.displayDate;
-  // First names only in hero title
-  document.getElementById('groomName').textContent = c.couple.groomName.split(' ')[0];
-  document.getElementById('brideName').textContent = c.couple.brideName.split(' ')[0];
+  document.getElementById('groomName').textContent = c.couple.groomName;
+  document.getElementById('brideName').textContent = c.couple.brideName;
   document.getElementById('inviteText').textContent = c.couple.invitationText;
 
   // Photos
@@ -419,7 +418,7 @@ function createPetals() {
     const size = 10 + Math.random() * 12;
     petal.style.width = size + 'px';
     petal.style.height = size + 'px';
-    petal.style.left = (2 + Math.random() * 96) + 'vw';
+    petal.style.left = Math.random() * 100 + 'vw';
     petal.style.animationDuration = (9 + Math.random() * 11) + 's';
     petal.style.animationDelay = (Math.random() * 9) + 's';
     petal.style.opacity = 0.45 + Math.random() * 0.4;
@@ -432,7 +431,7 @@ function createPetals() {
     const heart = document.createElement('div');
     heart.className = 'heart' + (Math.random() > 0.5 ? ' gold-heart' : '');
     heart.innerHTML = '♥';
-    heart.style.left = (5 + Math.random() * 90) + 'vw';
+    heart.style.left = Math.random() * 100 + 'vw';
     heart.style.fontSize = (11 + Math.random() * 10) + 'px';
     heart.style.animationDuration = (11 + Math.random() * 14) + 's';
     heart.style.animationDelay = (Math.random() * 10) + 's';
